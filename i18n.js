@@ -1,4 +1,14 @@
 window.PortfolioTranslations = {
+  "Local demo": "Yerel demo",
+  "A fine-tuned Qwen and Llama assistant for the TUTAR video benchmark. Studio retrieves and formats verified scores from SQLite.": "TUTAR video benchmarkı için ince ayarlı Qwen ve Llama asistanı. Studio, doğrulanmış sonuçları SQLite’tan alıp gösteriyor.",
+  "Watch Studio demo": "Studio demosunu izle",
+  "Download Qwen GGUF": "Qwen GGUF’u indir",
+  "Read evaluation": "Değerlendirmeyi oku",
+  "Example from Studio": "Studio’dan örnek soru",
+  "How many percentage points separate Wan 3.0 and Grok Video v1.5 Lite in character retention on shared prompts?": "Wan 3.0 ile Grok Video v1.5 Lite arasında ortak komutlarda karakteri koruma farkı kaç yüzde puan?",
+  "Studio retrieved Wan 3.0: 91.6% (252/275) and Grok: 94.1% (225/239). Difference: 2.5 percentage points.": "Studio’nun getirdiği sonuç: Wan 3.0 %91,6 (252/275), Grok %94,1 (225/239). Fark: 2,5 yüzde puan.",
+  "Recorded example, not a live chat. Human–judge agreement was 80.2%, below the 85% threshold.": "Canlı sohbet değil, kaydedilmiş bir örnek. İnsan-hakem uyumu %80,2 ile %85 eşiğinin altında kaldı.",
+
   "Back to top": "Başa dön",
   "Biontra GitHub profile photo": "Biontra GitHub profil fotoğrafı",
   "All input passes through.": "Tüm girdiler iletilir.",

@@ -591,3 +591,6 @@ html { scroll-padding-top: 96px; }
 .cb-charts figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .cb-charts img { display: block; width: 100%; height: auto; }
 .cb-preview img { max-width: 480px; margin: 0 auto; }
+
+/* Reserve space for the fourth station row without changing the mobile grid. */
+@media (min-width: 701px) { .map { height: 620px; } }
