@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUTAR Studio • Tarayıcı asistanı</title>
+<link rel="stylesheet" href="assets/tutar-browser/chat.css">
+<script type="module" src="assets/tutar-browser/chat.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="./?project=tutar-studio&lang=tr#projects">← Portföye dön</a><span>LAB-10 / TARAYICI</span></nav>
+<header><p class="eyebrow">TUTAR / KARAKTER TUTARLILIĞI</p><h1>Kliplerin arkasındaki sayılar.</h1><p>Video modellerinin benchmark sonuçlarını, Kaan’ın ince ayarlı Qwen modeliyle sorgula.</p></header>
+<section class="chat" aria-label="TUTAR sohbeti">
+<div class="bar"><strong>Qwen3 · 4B LoRA</strong><span>Bu cihazda çalışır</span></div>
+<div class="setup">
+<button type="button" id="load">Modeli başlat</button><p id="status" role="status">İlk açılışta yaklaşık 2,5 GB indirilir. Masaüstü Chrome, Wi-Fi ve yeterli boş alan önerilir. Bir cevap işlemciye bağlı olarak bir dakikayı bulabilir veya daha uzun sürebilir. Soruların bir sunucuya gönderilmez.</p>
+<progress id="progress" hidden></progress>
+</div>
+<ol id="messages" aria-live="polite" aria-label="Mesajlar"></ol>
+<form>
+<label for="input">Benchmark sorusu</label>
+<input id="input" placeholder="Wan 3.0 genel karakteri ne kadar korudu?" maxlength="360" required disabled>
+<button id="send" disabled>Sor</button>
+</form>
+<div class="samples"><button type="button" data-question="Wan 3.0 genel karakteri ne kadar korudu?" disabled>Wan 3.0 sonucu</button><button type="button" data-question="Wan 3.0 ile Grok Video v1.5 Lite arasında ortak komutlarda karakteri koruma farkı kaç yüzde puan?" disabled>Wan ve Grok karşılaştırması</button></div>
+</section>
+<footer><a href="https://huggingface.co/datasets/Biontra/character-consistency-bench">Benchmark kaynağı</a> · <a href="https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF">Model ağırlığı</a><p>Deneysel metin sürümü. Bu sayfa video yükleme, görsel üretimi veya ses içermez.</p></footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 window.PortfolioTranslations = {
   "Local demo": "Yerel demo",
   "A fine-tuned Qwen and Llama assistant for the TUTAR video benchmark. Studio retrieves and formats verified scores from SQLite.": "TUTAR video benchmarkı için ince ayarlı Qwen ve Llama asistanı. Studio, doğrulanmış sonuçları SQLite’tan alıp gösteriyor.",
+  "Try the browser assistant": "Tarayıcıdaki asistanı dene",
   "Watch Studio demo": "Studio demosunu izle",
   "Download Qwen GGUF": "Qwen GGUF’u indir",
   "Read evaluation": "Değerlendirmeyi oku",
