@@ -18,7 +18,7 @@ const turkish = box.window.PortfolioTranslations;
 const TUTAR = 'https://github.com/Biontra/tutar-studio';
 const LINKS = {
   'exam-plan': ['https://exam.kaanyunusemre.com', 'https://github.com/Biontra/exam-plan'],
-  'tutar-studio': ['fine-tune.html', TUTAR, TUTAR + '/blob/main/docs/media/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
+  'tutar-studio': ['fine-tune.html', TUTAR, 'assets/tutar-studio/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
   kilit: ['https://github.com/Biontra/kilit'],
   'character-bench': ['character-bench.html'],
   'model-tests': ['model-tests.html'],
