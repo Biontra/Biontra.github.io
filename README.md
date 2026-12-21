@@ -36,6 +36,10 @@ Akgöz means "white eye". Ten white strips form an eye, and its pupil is a black
 - `?project=kilit&lang=tr#projects` opens a project. Slugs: `exam-plan`, `tutar-studio`, `kilit`, `character-bench`, `model-tests`, `mixen`, `uni`, `rough-cut`, `trading-bot`, `stream-deck`. Back and forward work.
 - The simulations are local. They do not call AI services, block real input or send text anywhere.
 
+## Report pages
+
+`character-bench.html`, `model-tests.html` and `fine-tune.html` share `report.css`. The charts are plain HTML drawn from the numbers written next to them; a test compares them with the table.
+
 ## Editing content
 
 English text lives in `index.html`, Turkish in `i18n.js`; `data-i18n` ties them together. After changing an English text, change its key too.

@@ -244,6 +244,8 @@ document.addEventListener('portfolio:language', () => {
   if (current >= 0) fill(current);
   if (film) film.spotRows();
 });
+// The open project scrolls by itself, and its sign has to move with the page.
+view.addEventListener('scroll', () => { if (film) film.wake(); }, { passive: true });
 document.fonts && document.fonts.ready.then(() => { splitWords(); if (film) film.wake(); });
 addEventListener('resize', () => { for (const c of caps) c.lefts = c.words.map((w) => w.offsetLeft); });
 reduced.addEventListener('change', () => location.reload());
