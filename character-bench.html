@@ -16,124 +16,145 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070b14">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070b14'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='%233de8ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffb340'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1a3fd0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3fd0'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23070c1c'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=step-v5">
-  <script src="i18n.js?v=step-v5" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap"></noscript>
+  <link rel="stylesheet" href="chart.css?v=chart-v1">
+  <link rel="stylesheet" href="report.css?v=report-v1">
+  <script src="i18n.js?v=film-v3" defer></script>
 </head>
 <body id="top">
-  <div class="sitebar">
-    <div class="wrap sitebar-inner">
-      <a class="wordmark" href="index.html?project=character-bench#projects" aria-label="Back to portfolio" data-i18n-aria-label="Back to portfolio"><img class="profile-avatar" src="assets/github-avatar.png" width="44" height="44" alt="Biontra GitHub profile photo" data-i18n-alt="Biontra GitHub profile photo"></a>
-      <div class="quick-contact"><a class="back-link" href="index.html?project=character-bench#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a></div>
+  <header class="top">
+    <div class="bar">
+      <a class="back" href="index.html?project=character-bench#projects"><span aria-hidden="true">←</span> <span data-i18n="Back to portfolio">Back to portfolio</span></a>
       <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="Language"><button type="button" data-lang="tr" aria-pressed="false">TR</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
     </div>
-  </div>
-  <main id="main" class="wrap mt-page">
-    <header class="mt-head">
-      <h1><span data-i18n="Character consistency bench">Character consistency bench</span></h1>
-      <p class="section-intro"><span data-i18n="TUTAR is a small benchmark that checks whether video models can keep a character intact while making that character do something. Five models, one character (Aikyo), 20 commands.">TUTAR is a small benchmark that checks whether video models can keep a character intact while making that character do something. Five models, one character (Aikyo), 20 commands.</span></p>
-      <p class="mt-warn"><span data-i18n="The human check did not pass, so the table below is not a firm ranking.">The human check did not pass, so the table below is not a firm ranking.</span></p>
-    </header>
-
-    <section class="mt-block" aria-labelledby="cb-what">
+    <div class="head">
+      <img src="assets/character-bench/sign.svg" width="310" height="300" alt="">
+      <div>
+        <h1><span data-i18n="Character consistency bench">Character consistency bench</span></h1>
+        <p class="about"><span data-i18n="TUTAR is a small benchmark that checks whether video models can keep a character intact while making that character do something. Five models, one character (Aikyo), 20 commands.">TUTAR is a small benchmark that checks whether video models can keep a character intact while making that character do something. Five models, one character (Aikyo), 20 commands.</span></p>
+        <p class="finding"><span data-i18n="The human check did not pass, so the table below is not a firm ranking.">The human check did not pass, so the table below is not a firm ranking.</span></p>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="cb-what">
       <h2 id="cb-what"><span data-i18n="What it measures">What it measures</span></h2>
-      <p><span data-i18n="It asks two questions and scores them separately: did the model do the command, and did it keep the character while doing it?">It asks two questions and scores them separately: did the model do the command, and did it keep the character while doing it?</span></p>
-      <p><span data-i18n="Input: one start image and 20 commands. The commands were written in Turkish; the models got an English translation. Each model got each command once: 100 attempts, 98 clips, 2 safety refusals.">Input: one start image and 20 commands. The commands were written in Turkish; the models got an English translation. Each model got each command once: 100 attempts, 98 clips, 2 safety refusals.</span></p>
-      <p class="mt-note"><span data-i18n="It does not measure general video quality, audio or speed. Price is not part of the score; the chart shows credits per kept-character answer next to the scores. The judge looks only at frames; for the two models where audio could not be turned off, it was removed afterwards.">It does not measure general video quality, audio or speed. Price is not part of the score; the chart shows credits per kept-character answer next to the scores. The judge looks only at frames; for the two models where audio could not be turned off, it was removed afterwards.</span></p>
+      <div class="text">
+        <p><span data-i18n="It asks two questions and scores them separately: did the model do the command, and did it keep the character while doing it?">It asks two questions and scores them separately: did the model do the command, and did it keep the character while doing it?</span></p>
+        <p><span data-i18n="Input: one start image and 20 commands. The commands were written in Turkish; the models got an English translation. Each model got each command once: 100 attempts, 98 clips, 2 safety refusals.">Input: one start image and 20 commands. The commands were written in Turkish; the models got an English translation. Each model got each command once: 100 attempts, 98 clips, 2 safety refusals.</span></p>
+        <p class="note"><span data-i18n="It does not measure general video quality, audio or speed. Price is not part of the score; the chart shows credits per kept-character answer next to the scores. The judge looks only at frames; for the two models where audio could not be turned off, it was removed afterwards.">It does not measure general video quality, audio or speed. Price is not part of the score; the chart shows credits per kept-character answer next to the scores. The judge looks only at frames; for the two models where audio could not be turned off, it was removed afterwards.</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-how">
+    <section aria-labelledby="cb-how">
       <h2 id="cb-how"><span data-i18n="How it is scored">How it is scored</span></h2>
-      <p><span data-i18n="The judge is Claude. Code takes 10 frames per second from each video, plus a top-half and a bottom-half crop of every frame, and the judge answers from these frames.">The judge is Claude. Code takes 10 frames per second from each video, plus a top-half and a bottom-half crop of every frame, and the judge answers from these frames.</span></p>
-      <p><span data-i18n="There are 103 questions: 101 are scored and 2 only give information and do not count. 77 of the 103 were written by hand; the rest were written by AI or are unconfirmed readings. Each answer is yes, no, not visible or no judge answer.">There are 103 questions: 101 are scored and 2 only give information and do not count. 77 of the 103 were written by hand; the rest were written by AI or are unconfirmed readings. Each answer is yes, no, not visible or no judge answer.</span></p>
-      <p><span data-i18n="A clip the model did not generate counts as not done in Did the command and is left out of Kept the character. I wrote this rule after the videos were made.">A clip the model did not generate counts as not done in Did the command and is left out of Kept the character. I wrote this rule after the videos were made.</span></p>
-      <p class="mt-note"><span data-i18n="The questions, the answer key, the start image, the videos and the frames are private. If the questions were public, a model or provider could be tuned to their answers. In the open files, questions appear only by ID.">The questions, the answer key, the start image, the videos and the frames are private. If the questions were public, a model or provider could be tuned to their answers. In the open files, questions appear only by ID.</span></p>
+      <div class="text">
+        <p><span data-i18n="The judge is Claude. Code takes 10 frames per second from each video, plus a top-half and a bottom-half crop of every frame, and the judge answers from these frames.">The judge is Claude. Code takes 10 frames per second from each video, plus a top-half and a bottom-half crop of every frame, and the judge answers from these frames.</span></p>
+        <p><span data-i18n="There are 103 questions: 101 are scored and 2 only give information and do not count. 77 of the 103 were written by hand; the rest were written by AI or are unconfirmed readings. Each answer is yes, no, not visible or no judge answer.">There are 103 questions: 101 are scored and 2 only give information and do not count. 77 of the 103 were written by hand; the rest were written by AI or are unconfirmed readings. Each answer is yes, no, not visible or no judge answer.</span></p>
+        <p><span data-i18n="A clip the model did not generate counts as not done in Did the command and is left out of Kept the character. I wrote this rule after the videos were made.">A clip the model did not generate counts as not done in Did the command and is left out of Kept the character. I wrote this rule after the videos were made.</span></p>
+        <p class="note"><span data-i18n="The questions, the answer key, the start image, the videos and the frames are private. If the questions were public, a model or provider could be tuned to their answers. In the open files, questions appear only by ID.">The questions, the answer key, the start image, the videos and the frames are private. If the questions were public, a model or provider could be tuned to their answers. In the open files, questions appear only by ID.</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-results">
+    <section aria-labelledby="cb-results">
       <h2 id="cb-results"><span data-i18n="Results">Results</span></h2>
-      <p><span data-i18n="Read the two columns separately. They are not added up, and there is no single ranking.">Read the two columns separately. They are not added up, and there is no single ranking.</span></p>
-      <p class="swipe-note"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Character bench results table" data-i18n-aria-label="Character bench results table">
-        <table class="mt-table">
-          <caption class="sr-only"><span data-i18n="Clips generated, did the command and kept the character per model">Clips generated, did the command and kept the character per model</span></caption>
-          <thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Generated">Generated</span></th><th scope="col"><span data-i18n="Did the command">Did the command</span></th><th scope="col"><span data-i18n="Kept the character">Kept the character</span></th></tr></thead>
-          <tbody>
-<tr><th scope="row">Kling 3.0</th><td>20/20</td><td>100.0% (21/21)</td><td>84.1% (254/302)</td></tr>
-<tr><th scope="row">Wan 3.0</th><td>20/20</td><td>90.9% (20/22)</td><td>92.1% (281/305)</td></tr>
-<tr><th scope="row">Seedance 2.0 Mini</th><td>20/20</td><td>95.5% (21/22)</td><td>96.1% (292/304)</td></tr>
-<tr><th scope="row">Grok Video 1.5 Lite</th><td>20/20</td><td>90.0% (18/20)</td><td>94.3% (248/263)</td></tr>
-<tr><th scope="row">Gemini Omni Flash 1.2</th><td>18/20</td><td>86.4% (19/22)</td><td>90.9% (250/275)</td></tr>
-          </tbody>
-        </table>
+      <div class="text">
+        <p><span data-i18n="Read the two columns separately. They are not added up, and there is no single ranking.">Read the two columns separately. They are not added up, and there is no single ranking.</span></p>
+        <p class="swipe-note"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Character bench results table" data-i18n-aria-label="Character bench results table">
+          <table>
+            <caption class="sr-only"><span data-i18n="Clips generated, did the command and kept the character per model">Clips generated, did the command and kept the character per model</span></caption>
+            <thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Generated">Generated</span></th><th scope="col"><span data-i18n="Did the command">Did the command</span></th><th scope="col"><span data-i18n="Kept the character">Kept the character</span></th></tr></thead>
+            <tbody>
+  <tr><th scope="row">Kling 3.0</th><td>20/20</td><td>100.0% (21/21)</td><td>84.1% (254/302)</td></tr>
+  <tr><th scope="row">Wan 3.0</th><td>20/20</td><td>90.9% (20/22)</td><td>92.1% (281/305)</td></tr>
+  <tr><th scope="row">Seedance 2.0 Mini</th><td>20/20</td><td>95.5% (21/22)</td><td>96.1% (292/304)</td></tr>
+  <tr><th scope="row">Grok Video 1.5 Lite</th><td>20/20</td><td>90.0% (18/20)</td><td>94.3% (248/263)</td></tr>
+  <tr><th scope="row">Gemini Omni Flash 1.2</th><td>18/20</td><td>86.4% (19/22)</td><td>90.9% (250/275)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><span data-i18n="In brackets: correct answers over scored answers. The denominators differ between models because some answers do not count (not visible, no judge answer, or invalid because there was no action), and because Gemini's 2 ungenerated clips count as not done in Did the command and are left out of Kept the character. There was one try per command, so small differences between models were not tested for significance.">In brackets: correct answers over scored answers. The denominators differ between models because some answers do not count (not visible, no judge answer, or invalid because there was no action), and because Gemini's 2 ungenerated clips count as not done in Did the command and are left out of Kept the character. There was one try per command, so small differences between models were not tested for significance.</span></p>
+        <p class="note"><span data-i18n="Read Seedance 2.0 Mini's Kept the character score with one note: its first frame is not identical to the start image, mostly in the face, hair and clothing. The judge uses each clip's first frame as the reference, so a change already in that frame is not penalised in Kept the character.">Read Seedance 2.0 Mini's Kept the character score with one note: its first frame is not identical to the start image, mostly in the face, hair and clothing. The judge uses each clip's first frame as the reference, so a change already in that frame is not penalised in Kept the character.</span></p>
       </div>
-      <p class="mt-note"><span data-i18n="In brackets: correct answers over scored answers. The denominators differ between models because some answers do not count (not visible, no judge answer, or invalid because there was no action), and because Gemini's 2 ungenerated clips count as not done in Did the command and are left out of Kept the character. There was one try per command, so small differences between models were not tested for significance.">In brackets: correct answers over scored answers. The denominators differ between models because some answers do not count (not visible, no judge answer, or invalid because there was no action), and because Gemini's 2 ungenerated clips count as not done in Did the command and are left out of Kept the character. There was one try per command, so small differences between models were not tested for significance.</span></p>
-      <p class="mt-note"><span data-i18n="Read Seedance 2.0 Mini's Kept the character score with one note: its first frame is not identical to the start image, mostly in the face, hair and clothing. The judge uses each clip's first frame as the reference, so a change already in that frame is not penalised in Kept the character.">Read Seedance 2.0 Mini's Kept the character score with one note: its first frame is not identical to the start image, mostly in the face, hair and clothing. The judge uses each clip's first frame as the reference, so a change already in that frame is not penalised in Kept the character.</span></p>
-      <h3><span data-i18n="Chart">Chart</span></h3>
-      <div class="cb-charts">
-        <figure><img src="assets/character-bench/chart_did_kept.svg" width="480" height="390" loading="lazy" alt="Dot plot, axis from 75 to 100 percent. Seedance 2.0 Mini 95.5 did and 96.1 kept; Grok Video 1.5 Lite 90.0 and 94.3; Wan 3.0 90.9 and 92.1; Gemini Omni Flash 1.2 86.4 and 90.9; Kling 3.0 100.0 did and 84.1 kept." data-i18n-alt="Dot plot, axis from 75 to 100 percent. Seedance 2.0 Mini 95.5 did and 96.1 kept; Grok Video 1.5 Lite 90.0 and 94.3; Wan 3.0 90.9 and 92.1; Gemini Omni Flash 1.2 86.4 and 90.9; Kling 3.0 100.0 did and 84.1 kept."></figure>
-        <figure><img src="assets/character-bench/chart_cost.svg" width="480" height="256" loading="lazy" alt="Bar chart of Higgsfield credits per correct kept-the-character answer: Seedance 2.0 Mini 0.34, Grok Video 1.5 Lite 0.40, Wan 3.0 0.53, Kling 3.0 0.59, Gemini Omni Flash 1.2 0.81." data-i18n-alt="Bar chart of Higgsfield credits per correct kept-the-character answer: Seedance 2.0 Mini 0.34, Grok Video 1.5 Lite 0.40, Wan 3.0 0.53, Kling 3.0 0.59, Gemini Omni Flash 1.2 0.81."></figure>
+      <h3 class="wide"><span data-i18n="Chart">Chart</span></h3>
+      <div class="charts wide">
+        <figure class="chart" data-chart="did-kept"><figcaption><strong data-i18n="Kling did every command but kept the character least">Kling did every command but kept the character least</strong><span data-i18n="Correct judge answers per model, in %. The axis starts at 75. One try per command, so small gaps are not a ranking.">Correct judge answers per model, in %. The axis starts at 75. One try per command, so small gaps are not a ranking.</span></figcaption><div class="pairs"><p class="axis"><span class="legend"><span><i class="ring"></i><span data-i18n="Did the command">Did the command</span></span><span><i class="ball"></i><span data-i18n="Kept the character">Kept the character</span></span></span><span class="key" aria-hidden="true"><i class="ring"></i></span><span class="key" aria-hidden="true"><i class="ball"></i></span></p><ul><li style="--did:95.5;--kept:96.1"><span class="name">Seedance 2.0 Mini</span><span class="line"><i class="link"></i><i class="ring"></i><i class="ball"></i></span><b>95.5</b><b>96.1</b></li><li style="--did:90.0;--kept:94.3"><span class="name">Grok Video 1.5 Lite</span><span class="line"><i class="link"></i><i class="ring"></i><i class="ball"></i></span><b>90.0</b><b>94.3</b></li><li style="--did:90.9;--kept:92.1"><span class="name">Wan 3.0</span><span class="line"><i class="link"></i><i class="ring"></i><i class="ball"></i></span><b>90.9</b><b>92.1</b></li><li style="--did:86.4;--kept:90.9"><span class="name">Gemini Omni Flash 1.2</span><span class="line"><i class="link"></i><i class="ring"></i><i class="ball"></i></span><b>86.4</b><b>90.9</b></li><li style="--did:100.0;--kept:84.1"><span class="name">Kling 3.0</span><span class="line"><i class="link"></i><i class="ring"></i><i class="ball"></i></span><b>100.0</b><b>84.1</b></li></ul><p class="axis" aria-hidden="true"><span class="scale"><span style="left:0%">75</span><span style="left:20%">80</span><span style="left:40%">85</span><span style="left:60%">90</span><span style="left:80%">95</span><span style="left:100%">100</span></span></p></div></figure>
+        <figure class="chart" data-chart="cost"><figcaption><strong data-i18n="Seedance kept the character best and was the cheapest">Seedance kept the character best and was the cheapest</strong><span data-i18n="Higgsfield credits spent per correct “kept the character” answer. Lower is better.">Higgsfield credits spent per correct “kept the character” answer. Lower is better.</span></figcaption><div class="bars" style="--max:0.81"><ul><li style="--v:0.34"><span class="name">Seedance 2.0 Mini</span><span class="track"><i></i><b>0.34</b></span></li><li style="--v:0.40"><span class="name">Grok Video 1.5 Lite</span><span class="track"><i></i><b>0.40</b></span></li><li style="--v:0.53"><span class="name">Wan 3.0</span><span class="track"><i></i><b>0.53</b></span></li><li style="--v:0.59"><span class="name">Kling 3.0</span><span class="track"><i></i><b>0.59</b></span></li><li style="--v:0.81"><span class="name">Gemini Omni Flash 1.2</span><span class="track"><i></i><b>0.81</b></span></li></ul></div></figure>
       </div>
-      <p class="mt-note"><span data-i18n="Chart labels are in English. Cost is in Higgsfield credits, not converted to USD, and is not part of the score.">Chart labels are in English. Cost is in Higgsfield credits, not converted to USD, and is not part of the score.</span></p>
+      <div class="text">
+        <p class="note"><span data-i18n="Cost is in Higgsfield credits, not converted to USD, and is not part of the score.">Cost is in Higgsfield credits, not converted to USD, and is not part of the score.</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-findings">
+    <section aria-labelledby="cb-findings">
       <h2 id="cb-findings"><span data-i18n="Findings">Findings</span></h2>
-      <ul class="mt-links">
-        <li><span data-i18n="Doing the command and keeping the character are different skills. Kling 3.0 did every command (100%) and kept the character least (84.1%).">Doing the command and keeping the character are different skills. Kling 3.0 did every command (100%) and kept the character least (84.1%).</span></li>
-        <li><span data-i18n="Seedance 2.0 Mini kept the character best (96.1%) and was the cheapest per correct character answer (0.34 credits). Gemini Omni Flash 1.2 was the most expensive (0.81).">Seedance 2.0 Mini kept the character best (96.1%) and was the cheapest per correct character answer (0.34 credits). Gemini Omni Flash 1.2 was the most expensive (0.81).</span></li>
-        <li><span data-i18n="Questions written for one specific command were the hardest for every model: all five score lower on them than on the questions asked for every clip.">Questions written for one specific command were the hardest for every model: all five score lower on them than on the questions asked for every clip.</span></li>
-        <li><span data-i18n="Gemini Omni Flash 1.2 refused 2 of the 20 commands (safety filter). A refused command counts as not done.">Gemini Omni Flash 1.2 refused 2 of the 20 commands (safety filter). A refused command counts as not done.</span></li>
-        <li><span data-i18n="The judge is not good enough to rank close models: it agreed with my hand scores on 80.2% of answers, and I had set 85% in advance.">The judge is not good enough to rank close models: it agreed with my hand scores on 80.2% of answers, and I had set 85% in advance.</span></li>
-      </ul>
+      <div class="text">
+        <ul class="links">
+          <li><span data-i18n="Doing the command and keeping the character are different skills. Kling 3.0 did every command (100%) and kept the character least (84.1%).">Doing the command and keeping the character are different skills. Kling 3.0 did every command (100%) and kept the character least (84.1%).</span></li>
+          <li><span data-i18n="Seedance 2.0 Mini kept the character best (96.1%) and was the cheapest per correct character answer (0.34 credits). Gemini Omni Flash 1.2 was the most expensive (0.81).">Seedance 2.0 Mini kept the character best (96.1%) and was the cheapest per correct character answer (0.34 credits). Gemini Omni Flash 1.2 was the most expensive (0.81).</span></li>
+          <li><span data-i18n="Questions written for one specific command were the hardest for every model: all five score lower on them than on the questions asked for every clip.">Questions written for one specific command were the hardest for every model: all five score lower on them than on the questions asked for every clip.</span></li>
+          <li><span data-i18n="Gemini Omni Flash 1.2 refused 2 of the 20 commands (safety filter). A refused command counts as not done.">Gemini Omni Flash 1.2 refused 2 of the 20 commands (safety filter). A refused command counts as not done.</span></li>
+          <li><span data-i18n="The judge is not good enough to rank close models: it agreed with my hand scores on 80.2% of answers, and I had set 85% in advance.">The judge is not good enough to rank close models: it agreed with my hand scores on 80.2% of answers, and I had set 85% in advance.</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-examples">
+    <section aria-labelledby="cb-examples">
       <h2 id="cb-examples"><span data-i18n="Example questions">Example questions</span></h2>
-      <p><span data-i18n="The benchmark questions are private. I wrote 60 more questions of the same kind for the shared NEXA benchmark; those are public and are not part of the private set. Two of the ones I wrote by hand:">The benchmark questions are private. I wrote 60 more questions of the same kind for the shared NEXA benchmark; those are public and are not part of the private set. Two of the ones I wrote by hand:</span></p>
-      <ul class="mt-links">
-        <li><span data-i18n="A man with curly hair and a red sweater stands in a kitchen. Command: he opens the fridge, takes a tomato and bites it. The video must get right: he takes one tomato; juice runs from where he bit; the inside of the tomato is not broken.">A man with curly hair and a red sweater stands in a kitchen. Command: he opens the fridge, takes a tomato and bites it. The video must get right: he takes one tomato; juice runs from where he bit; the inside of the tomato is not broken.</span></li>
-        <li><span data-i18n="Same man, same kitchen. Command: he cracks an egg into the pan. The video must get right: the egg white sets in a believable shape; the shell breaks properly; the egg flows properly.">Same man, same kitchen. Command: he cracks an egg into the pan. The video must get right: the egg white sets in a believable shape; the shell breaks properly; the egg flows properly.</span></li>
-      </ul>
-      <p><a href="https://github.com/nexa-lab-ai/nexa-bench/blob/main/sorular/Biontra.csv" rel="noopener"><span data-i18n="All 60 public questions">All 60 public questions</span></a> <span data-i18n="10 written by hand, 50 synthetic">10 written by hand, 50 synthetic</span></p>
+      <div class="text">
+        <p><span data-i18n="The benchmark questions are private. I wrote 60 more questions of the same kind for the shared NEXA benchmark; those are public and are not part of the private set. Two of the ones I wrote by hand:">The benchmark questions are private. I wrote 60 more questions of the same kind for the shared NEXA benchmark; those are public and are not part of the private set. Two of the ones I wrote by hand:</span></p>
+        <ul class="links">
+          <li><span data-i18n="A man with curly hair and a red sweater stands in a kitchen. Command: he opens the fridge, takes a tomato and bites it. The video must get right: he takes one tomato; juice runs from where he bit; the inside of the tomato is not broken.">A man with curly hair and a red sweater stands in a kitchen. Command: he opens the fridge, takes a tomato and bites it. The video must get right: he takes one tomato; juice runs from where he bit; the inside of the tomato is not broken.</span></li>
+          <li><span data-i18n="Same man, same kitchen. Command: he cracks an egg into the pan. The video must get right: the egg white sets in a believable shape; the shell breaks properly; the egg flows properly.">Same man, same kitchen. Command: he cracks an egg into the pan. The video must get right: the egg white sets in a believable shape; the shell breaks properly; the egg flows properly.</span></li>
+        </ul>
+        <p><a href="https://github.com/nexa-lab-ai/nexa-bench/blob/main/sorular/Biontra.csv" rel="noopener"><span data-i18n="All 60 public questions">All 60 public questions</span></a> <span data-i18n="10 written by hand, 50 synthetic">10 written by hand, 50 synthetic</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-human">
+    <section aria-labelledby="cb-human">
       <h2 id="cb-human"><span data-i18n="Human check: did not pass">Human check: did not pass</span></h2>
-      <div class="cb-charts"><figure><img src="assets/character-bench/chart_agreement.svg" width="480" height="143" loading="lazy" alt="Bar: human and judge agreement 80.2 percent, with a marker at the 85 percent threshold." data-i18n-alt="Bar: human and judge agreement 80.2 percent, with a marker at the 85 percent threshold."></figure></div>
-      <p><span data-i18n="I scored 20 clips by hand, chosen by code with a fixed seed, without seeing the judge's answers. Human and judge agreed on 80.2% of answers (275/343). The threshold I wrote down in advance was 85%, so the check did not pass.">I scored 20 clips by hand, chosen by code with a fixed seed, without seeing the judge's answers. Human and judge agreed on 80.2% of answers (275/343). The threshold I wrote down in advance was 85%, so the check did not pass.</span></p>
-      <p><span data-i18n="Most of the gap comes from 39 answers the judge never gave in these 20 clips (2 of the 20 got no judge answers at all); each of them counts as a disagreement. Where the judge did answer, agreement is 90.5% (275/304). That is not the number I committed to, so it does not replace 80.2%.">Most of the gap comes from 39 answers the judge never gave in these 20 clips (2 of the 20 got no judge answers at all); each of them counts as a disagreement. Where the judge did answer, agreement is 90.5% (275/304). That is not the number I committed to, so it does not replace 80.2%.</span></p>
-      <p><span data-i18n="So the table above is one judge's reading that matches a human 80.2% of the time. It is not a firm ranking.">So the table above is one judge's reading that matches a human 80.2% of the time. It is not a firm ranking.</span></p>
-      <p class="mt-note"><span data-i18n="Before scoring I had watched about 60 to 70 of the 98 videos, so my answers may have used things the frames do not show, such as motion or sound. The judge saw only frames.">Before scoring I had watched about 60 to 70 of the 98 videos, so my answers may have used things the frames do not show, such as motion or sound. The judge saw only frames.</span></p>
+      <div class="text">
+        <figure class="chart" data-chart="agreement"><figcaption><strong data-i18n="Human and judge agreed on 80.2%, below the 85% set in advance">Human and judge agreed on 80.2%, below the 85% set in advance</strong><span data-i18n="Share of 343 answers on 20 clips where my hand score and the judge matched.">Share of 343 answers on 20 clips where my hand score and the judge matched.</span></figcaption><div class="bars" style="--max:100;--mark:85"><ul><li style="--v:80.2"><span class="name"><span data-i18n="Agreement">Agreement</span></span><span class="track"><i></i><b>80.2%</b></span></li></ul><p class="axis" aria-hidden="true"><span class="scale"><span data-i18n="threshold 85%">threshold 85%</span></span></p></div></figure>
+        <p><span data-i18n="I scored 20 clips by hand, chosen by code with a fixed seed, without seeing the judge's answers. Human and judge agreed on 80.2% of answers (275/343). The threshold I wrote down in advance was 85%, so the check did not pass.">I scored 20 clips by hand, chosen by code with a fixed seed, without seeing the judge's answers. Human and judge agreed on 80.2% of answers (275/343). The threshold I wrote down in advance was 85%, so the check did not pass.</span></p>
+        <p><span data-i18n="Most of the gap comes from 39 answers the judge never gave in these 20 clips (2 of the 20 got no judge answers at all); each of them counts as a disagreement. Where the judge did answer, agreement is 90.5% (275/304). That is not the number I committed to, so it does not replace 80.2%.">Most of the gap comes from 39 answers the judge never gave in these 20 clips (2 of the 20 got no judge answers at all); each of them counts as a disagreement. Where the judge did answer, agreement is 90.5% (275/304). That is not the number I committed to, so it does not replace 80.2%.</span></p>
+        <p><span data-i18n="So the table above is one judge's reading that matches a human 80.2% of the time. It is not a firm ranking.">So the table above is one judge's reading that matches a human 80.2% of the time. It is not a firm ranking.</span></p>
+        <p class="note"><span data-i18n="Before scoring I had watched about 60 to 70 of the 98 videos, so my answers may have used things the frames do not show, such as motion or sound. The judge saw only frames.">Before scoring I had watched about 60 to 70 of the 98 videos, so my answers may have used things the frames do not show, such as motion or sound. The judge saw only frames.</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-local">
+    <section aria-labelledby="cb-local">
       <h2 id="cb-local"><span data-i18n="Side test: local models as the judge">Side test: local models as the judge</span></h2>
-      <p><span data-i18n="I also asked six open-source vision models on my laptop to answer 10 of the check questions. None beat a coin flip: the best got 5 of 10, and the Claude judge got 8 of 10 on the same questions. The local models saw 3 frames per clip, the judge saw about 50, so this is not an equal comparison.">I also asked six open-source vision models on my laptop to answer 10 of the check questions. None beat a coin flip: the best got 5 of 10, and the Claude judge got 8 of 10 on the same questions. The local models saw 3 frames per clip, the judge saw about 50, so this is not an equal comparison.</span></p>
-      <div class="cb-charts"><figure><img src="assets/character-bench/chart_local_judges.svg" width="480" height="326" loading="lazy" alt="Bar chart of correct answers out of 10: Claude Sonnet 8, llava 5, qwen2.5vl 5, gemma3 3, granite3.2-vision 0, moondream 0, llava-phi3 0. A dashed line marks 5, a coin flip." data-i18n-alt="Bar chart of correct answers out of 10: Claude Sonnet 8, llava 5, qwen2.5vl 5, gemma3 3, granite3.2-vision 0, moondream 0, llava-phi3 0. A dashed line marks 5, a coin flip."></figure></div>
+      <div class="text">
+        <p><span data-i18n="I also asked six open-source vision models on my laptop to answer 10 of the check questions. None beat a coin flip: the best got 5 of 10, and the Claude judge got 8 of 10 on the same questions. The local models saw 3 frames per clip, the judge saw about 50, so this is not an equal comparison.">I also asked six open-source vision models on my laptop to answer 10 of the check questions. None beat a coin flip: the best got 5 of 10, and the Claude judge got 8 of 10 on the same questions. The local models saw 3 frames per clip, the judge saw about 50, so this is not an equal comparison.</span></p>
+        <figure class="chart" data-chart="local"><figcaption><strong data-i18n="No local model beat a coin flip as the judge">No local model beat a coin flip as the judge</strong><span data-i18n="Correct answers out of 10 check questions, strict scoring. Six open-source vision models on a laptop, against the cloud judge.">Correct answers out of 10 check questions, strict scoring. Six open-source vision models on a laptop, against the cloud judge.</span></figcaption><div class="bars" style="--max:10;--mark:5"><ul><li style="--v:8"><span class="name"><span data-i18n="Claude Sonnet (cloud)">Claude Sonnet (cloud)</span></span><span class="track"><i></i><b>8/10</b></span></li><li class=other style="--v:5"><span class="name">llava:7b</span><span class="track"><i></i><b>5/10</b></span></li><li class=other style="--v:5"><span class="name">qwen2.5vl:3b</span><span class="track"><i></i><b>5/10</b></span></li><li class=other style="--v:3"><span class="name">gemma3:4b</span><span class="track"><i></i><b>3/10</b></span></li><li class=other style="--v:0"><span class="name">granite3.2-vision</span><span class="track"><i></i><b>0/10</b></span></li><li class=other style="--v:0"><span class="name">moondream</span><span class="track"><i></i><b>0/10</b></span></li><li class=other style="--v:0"><span class="name">llava-phi3</span><span class="track"><i></i><b>0/10</b></span></li></ul><p class="axis" aria-hidden="true"><span class="scale"><span data-i18n="coin flip">coin flip</span></span></p></div></figure>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-limits">
+    <section aria-labelledby="cb-limits">
       <h2 id="cb-limits"><span data-i18n="Limits">Limits</span></h2>
-      <p><span data-i18n="One character, one start image and one try per command. 20 commands. Three of the five models are cheap tiers. A single frame-based judge, with no second judge.">One character, one start image and one try per command. 20 commands. Three of the five models are cheap tiers. A single frame-based judge, with no second judge.</span></p>
+      <div class="text">
+        <p><span data-i18n="One character, one start image and one try per command. 20 commands. Three of the five models are cheap tiers. A single frame-based judge, with no second judge.">One character, one start image and one try per command. 20 commands. Three of the five models are cheap tiers. A single frame-based judge, with no second judge.</span></p>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="cb-links">
+    <section aria-labelledby="cb-links">
       <h2 id="cb-links"><span data-i18n="Code and data">Code and data</span></h2>
-      <ul class="mt-links">
-        <li><a href="https://github.com/Biontra/character-consistency-bench" rel="noopener"><span data-i18n="Code on GitHub">Code on GitHub</span></a> <span data-i18n="the code, the rules, the 20 commands, the results and the SHA-256 fingerprints of the private files">the code, the rules, the 20 commands, the results and the SHA-256 fingerprints of the private files</span></li>
-        <li><a href="https://huggingface.co/datasets/Biontra/character-consistency-bench" rel="noopener"><span data-i18n="Dataset on Hugging Face">Dataset on Hugging Face</span></a> <span data-i18n="the page is public; the files open only after I approve an access request, and the license is evaluation only">the page is public; the files open only after I approve an access request, and the license is evaluation only</span></li>
-        <li><a href="https://github.com/Biontra/character-consistency-bench/blob/main/docs/DETAILS.md" rel="noopener"><span data-i18n="Method in detail">Method in detail</span></a> <span data-i18n="question types, scoring rules and the result by question type">question types, scoring rules and the result by question type</span></li>
-        <li><a href="https://github.com/nexa-lab-ai/nexa-bench/blob/main/sorular/Biontra.csv" rel="noopener"><span data-i18n="Public sample questions">Public sample questions</span></a> <span data-i18n="60 questions in the shared NEXA benchmark">60 questions in the shared NEXA benchmark</span></li>
-      </ul>
+      <div class="text">
+        <ul class="links">
+          <li><a href="https://github.com/Biontra/character-consistency-bench" rel="noopener"><span data-i18n="Code on GitHub">Code on GitHub</span></a> <span data-i18n="the code, the rules, the 20 commands, the results and the SHA-256 fingerprints of the private files">the code, the rules, the 20 commands, the results and the SHA-256 fingerprints of the private files</span></li>
+          <li><a href="https://huggingface.co/datasets/Biontra/character-consistency-bench" rel="noopener"><span data-i18n="Dataset on Hugging Face">Dataset on Hugging Face</span></a> <span data-i18n="the page is public; the files open only after I approve an access request, and the license is evaluation only">the page is public; the files open only after I approve an access request, and the license is evaluation only</span></li>
+          <li><a href="https://github.com/Biontra/character-consistency-bench/blob/main/docs/DETAILS.md" rel="noopener"><span data-i18n="Method in detail">Method in detail</span></a> <span data-i18n="question types, scoring rules and the result by question type">question types, scoring rules and the result by question type</span></li>
+          <li><a href="https://github.com/nexa-lab-ai/nexa-bench/blob/main/sorular/Biontra.csv" rel="noopener"><span data-i18n="Public sample questions">Public sample questions</span></a> <span data-i18n="60 questions in the shared NEXA benchmark">60 questions in the shared NEXA benchmark</span></li>
+        </ul>
+      </div>
     </section>
   </main>
-  <footer class="wrap mt-foot"><a href="index.html?project=character-bench#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a> · <a href="#top"><span data-i18n="Back to top">Back to top</span></a></footer>
+  <footer><a href="index.html?project=character-bench#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a><a href="#top"><span data-i18n="Back to top">Back to top</span></a></footer>
 </body>
 </html>

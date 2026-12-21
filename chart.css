@@ -1,0 +1,55 @@
+/* Charts drawn in HTML, on the report pages and in the project view of the home page.
+   Every number is also written out next to its mark. */
+.chart { --cobalt: #1a3fd0; --deep: #0b1640; --white: #f1f6fc; --rule: #b9c6e4; --quiet: #6f82b5; color: var(--deep); }
+.chart.panel { padding: clamp(18px, 3vw, 30px); border-radius: 4px; background: var(--white); }
+.chart p, .chart ul { margin: 0; }
+.chart figcaption strong { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.chart figcaption span { text-wrap: pretty; }
+.chart figcaption > span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; max-width: 56ch; }
+.chart ul { list-style: none; margin-top: 18px; padding: 0; }
+.chart li { display: grid; align-items: center; max-width: none; }
+.chart .name { font-size: 17px; line-height: 1.2; }
+.chart b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bars { --room: 3.6em; }
+.bars li, .bars .axis { grid-template-columns: minmax(0, 10.5em) minmax(0, 1fr); column-gap: 14px; }
+.bars .track { position: relative; display: flex; align-items: center; min-height: 38px; }
+.bars .track i { flex: none; width: calc((100% - var(--room)) * var(--v) / var(--max)); height: 18px; border-radius: 0 4px 4px 0; background: var(--cobalt); }
+.bars .track b { position: relative; z-index: 1; margin-left: 6px; padding: 0 4px; background: var(--white); }
+.bars .other i { background: var(--quiet); }
+.bars[style*="--mark"] .track::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - var(--room)) * var(--mark) / var(--max)); border-left: 2px dashed var(--deep); }
+.axis { display: grid; max-width: none; line-height: 1.3; }
+.axis .scale { position: relative; height: 1.4em; }
+.axis .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 15px; }
+.bars .axis .scale { grid-column: 2; }
+.bars .axis .scale span { left: calc((100% - var(--room)) * var(--mark) / var(--max)); }
+[data-chart="agreement"] .track b { margin-left: calc((100% - var(--room)) * .048 + 8px); }
+
+.legend { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.ring, .ball { flex: none; display: inline-block; width: 20px; height: 20px; border-radius: 50%; }
+.ring { border: 4px solid var(--cobalt); }
+.ball { width: 14px; height: 14px; background: #070c1c; }
+.pairs li, .pairs .axis { grid-template-columns: minmax(0, 10.5em) minmax(0, 1fr) 3.4em 3.4em; }
+.pairs b { text-align: right; }
+.pairs .line { position: relative; height: 44px; margin: 0 10px; border-right: 1.5px solid var(--rule); background: repeating-linear-gradient(90deg, var(--rule) 0 1.5px, transparent 1.5px 20%); }
+.pairs .line i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.pairs .line .link { left: calc((min(var(--did), var(--kept)) - 75) * 4%); width: calc((max(var(--did), var(--kept)) - min(var(--did), var(--kept))) * 4%); height: 4px; transform: translateY(-50%); background: var(--cobalt); }
+.pairs .line .ring { left: calc((var(--did) - 75) * 4%); background: var(--white); }
+.pairs .line .ball { left: calc((var(--kept) - 75) * 4%); box-shadow: 0 0 0 2px var(--white); }
+.chart .pairs { margin-top: 18px; }
+.chart .pairs ul { margin-top: 6px; }
+.pairs .axis .scale { grid-column: 2; margin: 0 10px; }
+.pairs .key { display: flex; justify-content: flex-end; align-items: center; }
+.pairs .key .ring { width: 16px; height: 16px; border-width: 3px; }
+.pairs .key .ball { width: 12px; height: 12px; margin-right: 2px; }
+
+@media (max-width: 760px) {
+  .bars li, .bars .axis { grid-template-columns: minmax(0, 8.4em) minmax(0, 1fr); column-gap: 10px; }
+  .chart .name { font-size: 16px; }
+  .pairs li, .pairs .axis { grid-template-columns: minmax(0, 1fr) 3em 3em; }
+  .pairs .name { grid-column: 1 / -1; margin-top: 12px; }
+  .pairs .line { height: 34px; margin: 0 16px 0 12px; }
+  .legend { grid-column: 1; }
+  .pairs .axis .scale { grid-column: 1; margin: 0 16px 0 12px; }
+}

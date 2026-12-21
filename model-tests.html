@@ -16,36 +16,38 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070b14">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070b14'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='%233de8ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffb340'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1a3fd0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3fd0'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23070c1c'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=step-v5">
-  <script src="i18n.js?v=step-v5" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap"></noscript>
+  <link rel="stylesheet" href="report.css?v=report-v1">
+  <script src="i18n.js?v=film-v3" defer></script>
 </head>
 <body id="top">
-  <div class="sitebar">
-    <div class="wrap sitebar-inner">
-      <a class="wordmark" href="index.html?project=model-tests#projects" aria-label="Back to portfolio" data-i18n-aria-label="Back to portfolio"><img class="profile-avatar" src="assets/github-avatar.png" width="44" height="44" alt="Biontra GitHub profile photo" data-i18n-alt="Biontra GitHub profile photo"></a>
-      <div class="quick-contact"><a class="back-link" href="index.html?project=model-tests#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a></div>
+  <header class="top">
+    <div class="bar">
+      <a class="back" href="index.html?project=model-tests#projects"><span aria-hidden="true">←</span> <span data-i18n="Back to portfolio">Back to portfolio</span></a>
       <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="Language"><button type="button" data-lang="tr" aria-pressed="false">TR</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
     </div>
-  </div>
-  <main id="main" class="wrap mt-page">
-    <header class="mt-head">
-      <h1><span data-i18n="Model tests">Model tests</span></h1>
-      <p class="section-intro"><span data-i18n="I gave the same tasks to several AI models. A script checked the text answers against an answer key; an AI assistant gave the image and video scores, and I then checked those scores myself. What I did not measure is marked as such.">I gave the same tasks to several AI models. A script checked the text answers against an answer key; an AI assistant gave the image and video scores, and I then checked those scores myself. What I did not measure is marked as such.</span></p>
-    </header>
-
-    <section class="mt-block" aria-labelledby="mt-bench">
+    <div class="head">
+      <img src="assets/model-tests/sign.svg" width="310" height="300" alt="">
+      <div>
+        <h1><span data-i18n="Model tests">Model tests</span></h1>
+        <p class="about"><span data-i18n="I gave the same tasks to several AI models. A script checked the text answers against an answer key; an AI assistant gave the image and video scores, and I then checked those scores myself. What I did not measure is marked as such.">I gave the same tasks to several AI models. A script checked the text answers against an answer key; an AI assistant gave the image and video scores, and I then checked those scores myself. What I did not measure is marked as such.</span></p>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="mt-bench">
       <h2 id="mt-bench"><span data-i18n="Prompt benchmark: 10 questions, 10 models">Prompt benchmark: 10 questions, 10 models</span></h2>
-      <p><span data-i18n="I asked each model 10 questions from the MIHENK open set three times (the Claude models once) and report the median accuracy.">I asked each model 10 questions from the MIHENK open set three times (the Claude models once) and report the median accuracy.</span></p>
-      <p class="swipe-note"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table" data-i18n-aria-label="Benchmark results table">
-        <table class="mt-table">
+      <div class="text">
+        <p><span data-i18n="I asked each model 10 questions from the MIHENK open set three times (the Claude models once) and report the median accuracy.">I asked each model 10 questions from the MIHENK open set three times (the Claude models once) and report the median accuracy.</span></p>
+      </div>
+      <p class="swipe-note wide"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
+      <div class="table-scroll wide" tabindex="0" role="region" aria-label="Benchmark results table" data-i18n-aria-label="Benchmark results table">
+        <table>
           <caption class="sr-only"><span data-i18n="Accuracy, format, time and cost per model">Accuracy, format, time and cost per model</span></caption>
           <thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Accuracy per run">Accuracy per run</span></th><th scope="col"><span data-i18n="Median accuracy">Median accuracy</span></th><th scope="col"><span data-i18n="Format (raw, strict)">Format (raw, strict)</span></th><th scope="col"><span data-i18n="Median time (s)">Median time (s)</span></th><th scope="col"><span data-i18n="Cost">Cost</span></th></tr></thead>
           <tbody>
@@ -63,58 +65,68 @@
           </tbody>
         </table>
       </div>
-      <p><span data-i18n="The three Gemini models scored 10/10 in every run and gpt-oss-120b-medium had a median of 9/10, while qwen3-8b, the best local model, had a median of 7/10 (best run 8/10). With only 10 questions and L2 as the hardest level in the MIHENK open set, the top models hit the ceiling and could not be told apart.">The three Gemini models scored 10/10 in every run and gpt-oss-120b-medium had a median of 9/10, while qwen3-8b, the best local model, had a median of 7/10 (best run 8/10). With only 10 questions and L2 as the hardest level in the MIHENK open set, the top models hit the ceiling and could not be told apart.</span></p>
-      <p class="mt-note"><span data-i18n="Format counts the runs whose raw answer was valid JSON with exactly the keys 1 to 10, without any cleanup; the 10 questions are L2 questions whose answers are not numbers, and L2 is the hardest level in the public MIHENK set (L3 and L4 are only in the hidden set).">Format counts the runs whose raw answer was valid JSON with exactly the keys 1 to 10, without any cleanup; the 10 questions are L2 questions whose answers are not numbers, and L2 is the hardest level in the public MIHENK set (L3 and L4 are only in the hidden set).</span></p>
-      <p class="mt-note"><span data-i18n="Time is wall-clock time of the whole call, including model loading for local runs; the Claude models ran as Claude Code subagents with their own system prompt.">Time is wall-clock time of the whole call, including model loading for local runs; the Claude models ran as Claude Code subagents with their own system prompt.</span></p>
-      <p class="mt-note"><span data-i18n="Model names are given as named in the Google Antigravity CLI (agy), which ran the Gemini and gpt-oss models on a subscription.">Model names are given as named in the Google Antigravity CLI (agy), which ran the Gemini and gpt-oss models on a subscription.</span></p>
-      <ul class="mt-links">
-        <li><a href="https://github.com/gorkemergune/mihenk-benchmark" rel="noopener">MIHENK</a> <span data-i18n="Turkish and English, 800 questions, 20 disciplines">Turkish and English, 800 questions, 20 disciplines</span></li>
-      </ul>
+      <div class="text">
+        <p><span data-i18n="The three Gemini models scored 10/10 in every run and gpt-oss-120b-medium had a median of 9/10, while qwen3-8b, the best local model, had a median of 7/10 (best run 8/10). With only 10 questions and L2 as the hardest level in the MIHENK open set, the top models hit the ceiling and could not be told apart.">The three Gemini models scored 10/10 in every run and gpt-oss-120b-medium had a median of 9/10, while qwen3-8b, the best local model, had a median of 7/10 (best run 8/10). With only 10 questions and L2 as the hardest level in the MIHENK open set, the top models hit the ceiling and could not be told apart.</span></p>
+        <p class="note"><span data-i18n="Format counts the runs whose raw answer was valid JSON with exactly the keys 1 to 10, without any cleanup; the 10 questions are L2 questions whose answers are not numbers, and L2 is the hardest level in the public MIHENK set (L3 and L4 are only in the hidden set).">Format counts the runs whose raw answer was valid JSON with exactly the keys 1 to 10, without any cleanup; the 10 questions are L2 questions whose answers are not numbers, and L2 is the hardest level in the public MIHENK set (L3 and L4 are only in the hidden set).</span></p>
+        <p class="note"><span data-i18n="Time is wall-clock time of the whole call, including model loading for local runs; the Claude models ran as Claude Code subagents with their own system prompt.">Time is wall-clock time of the whole call, including model loading for local runs; the Claude models ran as Claude Code subagents with their own system prompt.</span></p>
+        <p class="note"><span data-i18n="Model names are given as named in the Google Antigravity CLI (agy), which ran the Gemini and gpt-oss models on a subscription.">Model names are given as named in the Google Antigravity CLI (agy), which ran the Gemini and gpt-oss models on a subscription.</span></p>
+        <ul class="links">
+          <li><a href="https://github.com/gorkemergune/mihenk-benchmark" rel="noopener">MIHENK</a> <span data-i18n="Turkish and English, 800 questions, 20 disciplines">Turkish and English, 800 questions, 20 disciplines</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section class="mt-block" aria-labelledby="mt-media">
+    <section aria-labelledby="mt-media">
       <h2 id="mt-media"><span data-i18n="Image and video models, same prompt">Image and video models, same prompt</span></h2>
-      <p><span data-i18n="One prompt went to three local image models, two local video models and one cloud video model (Gemini Omni). The local models used the same seed (42), 16:9 and no negative prompt. I kept one output per model and did not cherry-pick (Zeroscope was rerun with fewer frames and steps after its first try took over 15 minutes, and AnimateDiff needed five runs).">One prompt went to three local image models, two local video models and one cloud video model (Gemini Omni). The local models used the same seed (42), 16:9 and no negative prompt. I kept one output per model and did not cherry-pick (Zeroscope was rerun with fewer frames and steps after its first try took over 15 minutes, and AnimateDiff needed five runs).</span></p>
-      <p class="mt-prompt"><code lang="en">A wide shot of a small street market stall at dusk. Exactly three red apples and two yellow lemons sit on a wooden table. A wooden sign above the stall reads "OPEN" in white capital letters. A smiling woman in a blue apron stands behind the table and waves her right hand. Warm lantern light, shallow depth of field.</code></p>
-      <h3><span data-i18n="Images">Images</span></h3>
-      <div class="mt-shots">
-        <figure><img src="assets/model-tests/foto-sdxl-turbo.jpg" srcset="assets/model-tests/foto-sdxl-turbo-720.jpg 720w, assets/model-tests/foto-sdxl-turbo.jpg 1024w" sizes="(max-width: 601px) calc(100vw - 66px), (max-width: 699px) calc((100vw - 82px) / 2), (max-width: 901px) calc((100vw - 106px) / 2), (max-width: 1099px) calc((100vw - 122px) / 3), 320px" width="1024" height="576" loading="lazy" alt="SDXL-Turbo output for the market stall prompt" data-i18n-alt="SDXL-Turbo output for the market stall prompt"><figcaption>SDXL-Turbo: 12/20</figcaption></figure>
-        <figure><img src="assets/model-tests/foto-sdxl-base.jpg" srcset="assets/model-tests/foto-sdxl-base-720.jpg 720w, assets/model-tests/foto-sdxl-base.jpg 1024w" sizes="(max-width: 601px) calc(100vw - 66px), (max-width: 699px) calc((100vw - 82px) / 2), (max-width: 901px) calc((100vw - 106px) / 2), (max-width: 1099px) calc((100vw - 122px) / 3), 320px" width="1024" height="576" loading="lazy" alt="SDXL base output for the market stall prompt" data-i18n-alt="SDXL base output for the market stall prompt"><figcaption>SDXL base: 9/20</figcaption></figure>
+      <div class="text">
+        <p><span data-i18n="One prompt went to three local image models, two local video models and one cloud video model (Gemini Omni). The local models used the same seed (42), 16:9 and no negative prompt. I kept one output per model and did not cherry-pick (Zeroscope was rerun with fewer frames and steps after its first try took over 15 minutes, and AnimateDiff needed five runs).">One prompt went to three local image models, two local video models and one cloud video model (Gemini Omni). The local models used the same seed (42), 16:9 and no negative prompt. I kept one output per model and did not cherry-pick (Zeroscope was rerun with fewer frames and steps after its first try took over 15 minutes, and AnimateDiff needed five runs).</span></p>
+        <p class="prompt"><code lang="en">A wide shot of a small street market stall at dusk. Exactly three red apples and two yellow lemons sit on a wooden table. A wooden sign above the stall reads "OPEN" in white capital letters. A smiling woman in a blue apron stands behind the table and waves her right hand. Warm lantern light, shallow depth of field.</code></p>
+      </div>
+      <h3 class="wide"><span data-i18n="Images">Images</span></h3>
+      <div class="shots wide">
+        <figure><img src="assets/model-tests/foto-sdxl-turbo.jpg" srcset="assets/model-tests/foto-sdxl-turbo-720.jpg 720w, assets/model-tests/foto-sdxl-turbo.jpg 1024w" sizes="(max-width: 660px) calc(100vw - 40px), 33vw" width="1024" height="576" loading="lazy" alt="SDXL-Turbo output for the market stall prompt" data-i18n-alt="SDXL-Turbo output for the market stall prompt"><figcaption>SDXL-Turbo: 12/20</figcaption></figure>
+        <figure><img src="assets/model-tests/foto-sdxl-base.jpg" srcset="assets/model-tests/foto-sdxl-base-720.jpg 720w, assets/model-tests/foto-sdxl-base.jpg 1024w" sizes="(max-width: 660px) calc(100vw - 40px), 33vw" width="1024" height="576" loading="lazy" alt="SDXL base output for the market stall prompt" data-i18n-alt="SDXL base output for the market stall prompt"><figcaption>SDXL base: 9/20</figcaption></figure>
         <figure><img src="assets/model-tests/foto-sd15.jpg?v=native" width="512" height="288" loading="lazy" alt="SD 1.5 output for the market stall prompt" data-i18n-alt="SD 1.5 output for the market stall prompt"><figcaption>SD 1.5: 10/20</figcaption></figure>
       </div>
-      <h3><span data-i18n="Video">Video</span></h3>
-      <div class="mt-shots mt-videos">
+      <h3 class="wide"><span data-i18n="Video">Video</span></h3>
+      <div class="shots wide">
         <figure><video controls muted playsinline preload="none" poster="assets/model-tests/video-zeroscope-poster.jpg" width="648" height="360" src="assets/model-tests/video-zeroscope.mp4"></video><figcaption>Zeroscope v2 576w: 10/25, <span data-i18n="1 second">1 second</span></figcaption></figure>
         <figure><video controls muted playsinline preload="none" poster="assets/model-tests/video-animatediff-poster.jpg" width="640" height="360" src="assets/model-tests/video-animatediff.mp4"></video><figcaption>AnimateDiff (SD 1.5): 7/25, <span data-i18n="1 second">1 second</span></figcaption></figure>
         <figure><video controls muted playsinline preload="none" poster="assets/model-tests/video-gemini-omni-poster.jpg" width="640" height="360" src="assets/model-tests/video-gemini-omni.mp4"></video><figcaption>Gemini Omni (<span data-i18n="cloud">cloud</span>): 21/25, <span data-i18n="10 seconds">10 seconds</span></figcaption></figure>
       </div>
       <h3><span data-i18n="Scores">Scores</span></h3>
-      <p class="mt-note"><span data-i18n="An AI assistant gave the first image and video scores on a 1 to 5 scale per criterion, looking at frames rather than watching the videos; I then checked the scores myself.">An AI assistant gave the first image and video scores on a 1 to 5 scale per criterion, looking at frames rather than watching the videos; I then checked the scores myself.</span></p>
-      <p class="swipe-note"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Image model scores table" data-i18n-aria-label="Image model scores table">
-        <table class="mt-table"><thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Size">Size</span></th><th scope="col"><span data-i18n="Steps">Steps</span></th><th scope="col"><span data-i18n="Fidelity">Fidelity</span></th><th scope="col"><span data-i18n="Text and face">Text and face</span></th><th scope="col"><span data-i18n="Consistency">Consistency</span></th><th scope="col"><span data-i18n="Cost">Cost</span></th><th scope="col"><span data-i18n="Total">Total</span></th></tr></thead><tbody>
+      <div class="text">
+        <p class="note"><span data-i18n="An AI assistant gave the first image and video scores on a 1 to 5 scale per criterion, looking at frames rather than watching the videos; I then checked the scores myself.">An AI assistant gave the first image and video scores on a 1 to 5 scale per criterion, looking at frames rather than watching the videos; I then checked the scores myself.</span></p>
+      </div>
+      <p class="swipe-note wide"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
+      <div class="table-scroll wide" tabindex="0" role="region" aria-label="Image model scores table" data-i18n-aria-label="Image model scores table">
+        <table><thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Size">Size</span></th><th scope="col"><span data-i18n="Steps">Steps</span></th><th scope="col"><span data-i18n="Fidelity">Fidelity</span></th><th scope="col"><span data-i18n="Text and face">Text and face</span></th><th scope="col"><span data-i18n="Consistency">Consistency</span></th><th scope="col"><span data-i18n="Cost">Cost</span></th><th scope="col"><span data-i18n="Total">Total</span></th></tr></thead><tbody>
 <tr><th scope="row">SDXL-Turbo</th><td>1024x576</td><td>4</td><td>2</td><td>2</td><td>4</td><td>4*</td><td>12/20 (60%)</td></tr>
 <tr><th scope="row">SDXL base</th><td>1024x576</td><td>30</td><td>2</td><td>1</td><td>3</td><td>3*</td><td>9/20 (45%)</td></tr>
 <tr><th scope="row">SD 1.5</th><td>512x288</td><td>25</td><td>2</td><td>1</td><td>2</td><td>5</td><td>10/20 (50%)</td></tr>
         </tbody></table>
       </div>
-      <p class="mt-note"><span data-i18n="* Cost score estimated from step count because timing was lost; not verified.">* Cost score estimated from step count because timing was lost; not verified.</span></p>
-      <p class="swipe-note"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Video model scores table" data-i18n-aria-label="Video model scores table">
-        <table class="mt-table"><thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Size">Size</span></th><th scope="col"><span data-i18n="Steps">Steps</span></th><th scope="col"><span data-i18n="Frames">Frames</span></th><th scope="col"><span data-i18n="Time">Time</span></th><th scope="col"><span data-i18n="Fidelity">Fidelity</span></th><th scope="col"><span data-i18n="Text and face">Text and face</span></th><th scope="col"><span data-i18n="Motion">Motion</span></th><th scope="col"><span data-i18n="Consistency">Consistency</span></th><th scope="col"><span data-i18n="Cost">Cost</span></th><th scope="col"><span data-i18n="Total">Total</span></th></tr></thead><tbody>
+      <div class="text">
+        <p class="note"><span data-i18n="* Cost score estimated from step count because timing was lost; not verified.">* Cost score estimated from step count because timing was lost; not verified.</span></p>
+      </div>
+      <p class="swipe-note wide"><span data-i18n="Swipe the table sideways to see all columns.">Swipe the table sideways to see all columns.</span></p>
+      <div class="table-scroll wide" tabindex="0" role="region" aria-label="Video model scores table" data-i18n-aria-label="Video model scores table">
+        <table><thead><tr><th scope="col"><span data-i18n="Model">Model</span></th><th scope="col"><span data-i18n="Size">Size</span></th><th scope="col"><span data-i18n="Steps">Steps</span></th><th scope="col"><span data-i18n="Frames">Frames</span></th><th scope="col"><span data-i18n="Time">Time</span></th><th scope="col"><span data-i18n="Fidelity">Fidelity</span></th><th scope="col"><span data-i18n="Text and face">Text and face</span></th><th scope="col"><span data-i18n="Motion">Motion</span></th><th scope="col"><span data-i18n="Consistency">Consistency</span></th><th scope="col"><span data-i18n="Cost">Cost</span></th><th scope="col"><span data-i18n="Total">Total</span></th></tr></thead><tbody>
 <tr><th scope="row">Zeroscope v2 576w</th><td>576x320</td><td>12</td><td><span data-i18n="8 frames, 8 fps (1 s)">8 frames, 8 fps (1 s)</span></td><td><span data-i18n="469.6 s (7.8 min)">469.6 s (7.8 min)</span></td><td>2</td><td>1</td><td>1</td><td>3</td><td>3</td><td>10/25 (40%)</td></tr>
 <tr><th scope="row">AnimateDiff (SD 1.5)</th><td>512x288</td><td>12</td><td><span data-i18n="8 frames, 8 fps (1 s)">8 frames, 8 fps (1 s)</span></td><td><span data-i18n="545.6 s (9.1 min)">545.6 s (9.1 min)</span></td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>7/25 (28%)</td></tr>
 <tr><th scope="row">Gemini Omni (<span data-i18n="cloud">cloud</span>)</th><td>1280x720</td><td>-</td><td><span data-i18n="240 frames, 24 fps (10 s)">240 frames, 24 fps (10 s)</span></td><td><span data-i18n="under 2 min, not timed">under 2 min, not timed</span></td><td>3</td><td>5</td><td>5</td><td>5</td><td>3</td><td>21/25 (84%)</td></tr>
         </tbody></table>
       </div>
-      <p class="mt-note"><span data-i18n="The local video tests ran on a 16 GB Mac. AnimateDiff is trained for 16 frames but ran with 8. It finished on the fifth run, which split generation and frame decoding into two processes: the memory watchdog stopped three earlier runs (two on the GPU, one on the CPU while decoding frames) because swap use got too high, one CPU run hit the time limit, and the output is noise. FLUX was never tried.">The local video tests ran on a 16 GB Mac. AnimateDiff is trained for 16 frames but ran with 8. It finished on the fifth run, which split generation and frame decoding into two processes: the memory watchdog stopped three earlier runs (two on the GPU, one on the CPU while decoding frames) because swap use got too high, one CPU run hit the time limit, and the output is noise. FLUX was never tried.</span></p>
-      <p><span data-i18n="Best image: SDXL-Turbo (12/20); worst: SDXL base (9/20). No local model wrote &quot;OPEN&quot; correctly, and the best video is Gemini Omni (21/25), a cloud model, ahead of Zeroscope (10/25) and AnimateDiff (7/25). This is one prompt and, for the local models, one seed, so it is not a general ranking.">Best image: SDXL-Turbo (12/20); worst: SDXL base (9/20). No local model wrote "OPEN" correctly, and the best video is Gemini Omni (21/25), a cloud model, ahead of Zeroscope (10/25) and AnimateDiff (7/25). This is one prompt and, for the local models, one seed, so it is not a general ranking.</span></p>
-      <p class="mt-note"><span data-i18n="Gemini Omni ran in the Gemini app (Pro subscription) with one try and no seed setting: the sign and the wave are right, the counts are wrong (4 apples and 3 lemons), and cost is 3 because it needs a paid subscription.">Gemini Omni ran in the Gemini app (Pro subscription) with one try and no seed setting: the sign and the wave are right, the counts are wrong (4 apples and 3 lemons), and cost is 3 because it needs a paid subscription.</span></p>
-      <ul class="mt-links">
-        <li><a href="character-bench.html"><span data-i18n="Week 4: character consistency benchmark">Week 4: character consistency benchmark</span></a></li>
-      </ul>
+      <div class="text">
+        <p class="note"><span data-i18n="The local video tests ran on a 16 GB Mac. AnimateDiff is trained for 16 frames but ran with 8. It finished on the fifth run, which split generation and frame decoding into two processes: the memory watchdog stopped three earlier runs (two on the GPU, one on the CPU while decoding frames) because swap use got too high, one CPU run hit the time limit, and the output is noise. FLUX was never tried.">The local video tests ran on a 16 GB Mac. AnimateDiff is trained for 16 frames but ran with 8. It finished on the fifth run, which split generation and frame decoding into two processes: the memory watchdog stopped three earlier runs (two on the GPU, one on the CPU while decoding frames) because swap use got too high, one CPU run hit the time limit, and the output is noise. FLUX was never tried.</span></p>
+        <p><span data-i18n="Best image: SDXL-Turbo (12/20); worst: SDXL base (9/20). No local model wrote &quot;OPEN&quot; correctly, and the best video is Gemini Omni (21/25), a cloud model, ahead of Zeroscope (10/25) and AnimateDiff (7/25). This is one prompt and, for the local models, one seed, so it is not a general ranking.">Best image: SDXL-Turbo (12/20); worst: SDXL base (9/20). No local model wrote "OPEN" correctly, and the best video is Gemini Omni (21/25), a cloud model, ahead of Zeroscope (10/25) and AnimateDiff (7/25). This is one prompt and, for the local models, one seed, so it is not a general ranking.</span></p>
+        <p class="note"><span data-i18n="Gemini Omni ran in the Gemini app (Pro subscription) with one try and no seed setting: the sign and the wave are right, the counts are wrong (4 apples and 3 lemons), and cost is 3 because it needs a paid subscription.">Gemini Omni ran in the Gemini app (Pro subscription) with one try and no seed setting: the sign and the wave are right, the counts are wrong (4 apples and 3 lemons), and cost is 3 because it needs a paid subscription.</span></p>
+        <ul class="links">
+          <li><a href="character-bench.html"><span data-i18n="Week 4: character consistency benchmark">Week 4: character consistency benchmark</span></a></li>
+        </ul>
+      </div>
     </section>
   </main>
-  <footer class="wrap mt-foot"><a href="index.html?project=model-tests#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a> · <a href="#top"><span data-i18n="Back to top">Back to top</span></a></footer>
+  <footer><a href="index.html?project=model-tests#projects"><span data-i18n="Back to portfolio">Back to portfolio</span></a><a href="#top"><span data-i18n="Back to top">Back to top</span></a></footer>
 </body>
 </html>

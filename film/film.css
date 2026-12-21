@@ -1,4 +1,4 @@
-/* Home page only. The report pages keep using style.css. */
+/* Home page only. The report pages use report.css. */
 :root {
   --cobalt: #1a3fd0; --deep: #0b1640; --night: #0a1230; --sky: #a9d2f3; --white: #f1f6fc;
   --page: var(--cobalt); --pad: clamp(20px, 4.4vw, 72px); --bar: 64px;

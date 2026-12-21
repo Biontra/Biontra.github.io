@@ -18,52 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&display=swap"></noscript>
-  <style>
-    :root { --cobalt: #1a3fd0; --deep: #0b1640; --white: #f1f6fc; --line: #b9c6e4; --pad: clamp(20px, 4.4vw, 72px); font-synthesis: none; }
-    * { box-sizing: border-box; }
-    html { background: var(--white); -webkit-text-size-adjust: 100%; }
-    body { margin: 0; color: var(--deep); font: 400 18px/1.5 Jost, Futura, "Century Gothic", "Avenir Next", sans-serif; }
-    h1, h2 { margin: 0; font-weight: 500; line-height: 1.02; letter-spacing: -.022em; text-wrap: balance; }
-    p { margin: 0; max-width: 62ch; text-wrap: pretty; }
-    p + p { margin-top: 14px; }
-    a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: 3px; }
-    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 3px; }
-    .top { background: var(--cobalt); color: #fff; padding: 14px var(--pad) clamp(36px, 6vw, 80px); }
-    .bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
-    .back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px 0 18px; border-radius: 24px; background: #fff; color: var(--deep); font-weight: 500; text-decoration: none; }
-    .back:hover { background: var(--deep); color: #fff; }
-    .language-switch button { min-width: 40px; height: 48px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; opacity: .8; }
-    .language-switch button[aria-pressed="true"] { font-weight: 600; opacity: 1; box-shadow: inset 0 -2px 0 currentColor; }
-    .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 96px); align-items: center; margin-top: clamp(16px, 3vw, 40px); }
-    .head img { display: block; width: 100%; height: clamp(180px, 30vw, 380px); object-fit: contain; }
-    h1 { font-size: clamp(40px, 5.6vw, 84px); }
-    .finding { margin-top: 22px; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; font-weight: 500; max-width: 34ch; }
-    .about { margin-top: 16px; max-width: 52ch; }
-    main section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(24px, 5vw, 96px); padding: clamp(40px, 6vw, 88px) var(--pad) 0; align-items: start; }
-    h2 { font-size: clamp(28px, 3vw, 44px); }
-    video { grid-column: 1 / -1; display: block; width: 100%; max-width: 1232px; aspect-ratio: 1232 / 594; background: var(--deep); }
-    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    th, td { padding: 14px 0 14px 12px; border-bottom: 1.5px solid var(--line); text-align: right; vertical-align: baseline; }
-    th:first-child { padding-left: 0; text-align: left; }
-    thead th { font-weight: 600; line-height: 1.25; vertical-align: bottom; border-color: var(--deep); }
-    thead small { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; }
-    tbody th { font-weight: 500; }
-    tbody td { font-size: 28px; font-weight: 500; line-height: 1.1; }
-    tbody tr:nth-child(2) > * { border-color: var(--deep); }
-    .note { margin-top: 20px; }
-    footer { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: clamp(48px, 7vw, 96px) var(--pad) 48px; }
-    footer a { display: inline-flex; align-items: center; min-height: 44px; }
-    @media (max-width: 760px) {
-      .head, main section { grid-template-columns: minmax(0, 1fr); }
-      .head img { height: 190px; object-position: left center; }
-      .head { gap: 12px; }
-      th, td { padding-left: 8px; }
-      thead th { font-size: 15px; } thead small { font-size: 14px; }
-      tbody th { font-size: 17px; } tbody td { font-size: 24px; }
-    }
-  </style>
-  <script src="i18n.js?v=film-v2" defer></script>
+  <link rel="stylesheet" href="report.css?v=report-v1">
+  <script src="i18n.js?v=film-v3" defer></script>
 </head>
 <body>
   <header class="top">
@@ -84,7 +40,7 @@
     <section aria-labelledby="results">
       <h2 id="results"><span data-i18n="Base vs. fine-tuned">Base vs. fine-tuned</span></h2>
       <div>
-        <table>
+        <table class="big">
           <thead><tr>
             <th scope="col"><span data-i18n="Model">Model</span></th>
             <th scope="col"><span data-i18n="Right tool">Right tool</span><small><span data-i18n="of 12, more is better">of 12, more is better</span></small></th>

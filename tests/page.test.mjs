@@ -56,13 +56,45 @@ test('local files exist and ids are unique', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-// The fine-tune report: both languages, and the scores published in tutar-studio/docs/evaluation.md.
-test('the fine-tune page is translated, complete and shows the published scores', () => {
-  const page = read('fine-tune.html');
-  const keys = [...page.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]*)"/g)].map((m) => decode(m[1]));
-  keys.push(decode(page.match(/<title>([^<]*)/)[1]), decode(page.match(/name="description" content="([^"]*)"/)[1]));
-  assert.deepEqual(keys.filter((key) => !(key in turkish) && !SAME.has(key)), []);
-  for (const m of page.matchAll(/(?:src|href|poster)="((?!https?:|mailto:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
-  const rows = [...page.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => [...m[2].matchAll(/<td>(\d+)<\/td>/g)].map((c) => +c[1]));
+// The report pages.
+const REPORTS = ['character-bench', 'model-tests', 'fine-tune'];
+const cells = (row) => [...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => decode(m[1].replace(/<[^>]+>/g, '')).trim());
+
+test('report pages share one look, are translated and have their files', () => {
+  for (const name of REPORTS) {
+    const page = read(name + '.html');
+    assert.ok(page.includes('href="report.css?'), name + ' does not use report.css');
+    assert.ok(!/style\.css|JetBrains|Space\+Grotesk/.test(page), name + ' still has the old look');
+    assert.ok(page.includes('href="index.html?project=' + (name === 'fine-tune' ? 'tutar-studio' : name) + '#projects"'), name + ' has no way back');
+    const keys = [...page.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]*)"/g)].map((m) => decode(m[1]));
+    keys.push(decode(page.match(/<title>([^<]*)/)[1]), decode(page.match(/name="description" content="([^"]*)"/)[1]));
+    assert.deepEqual(keys.filter((key) => !(key in turkish) && !SAME.has(key)), [], name);
+    for (const m of page.matchAll(/(?:src|href|poster)="((?!https?:|mailto:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
+    const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, name);
+  }
+});
+
+test('the fine-tune page shows the scores published in tutar-studio/docs/evaluation.md', () => {
+  const rows = read('fine-tune.html').match(/<tbody>([\s\S]*?)<\/tbody>/)[1].match(/<tr>[\s\S]*?<\/tr>/g).map((r) => cells(r).slice(1).map(Number));
   assert.deepEqual(rows, [[9, 7, 13], [6, 5, 1], [0, 0, 4], [4, 4, 3]]);
+});
+
+test('the character bench charts are drawn from the numbers on the page', () => {
+  const page = read('character-bench.html');
+  const table = new Map(page.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].match(/<tr>[\s\S]*?<\/tr>/g).map((r) => { const c = cells(r); return [c[0], [parseFloat(c[2]), parseFloat(c[3])]]; }));
+  const chart = (name) => [...page.match(new RegExp('data-chart="' + name + '"[\\s\\S]*?</figure>'))[0].matchAll(/<li([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => ({
+    name: decode(m[2].match(/class="name"[^>]*>([\s\S]*?)<\/span>/)[1].replace(/<[^>]+>/g, '')),
+    drawn: [...m[1].matchAll(/--[a-z]+:\s*([\d.]+)/g)].map((v) => +v[1]),
+    shown: [...m[2].matchAll(/<b[^>]*>([\d.]+)/g)].map((v) => +v[1])
+  }));
+  const pairs = chart('did-kept');
+  assert.equal(pairs.length, table.size);
+  for (const row of pairs) { assert.deepEqual(row.shown, table.get(row.name), row.name); assert.deepEqual(row.drawn, row.shown, row.name); }
+  const same = (text) => text.match(/data-chart="did-kept">([\s\S]*?)<\/figure>/)[1];
+  assert.equal(same(html), same(page), 'the home page shows a different chart');
+  for (const name of ['cost', 'agreement', 'local']) for (const row of chart(name)) assert.deepEqual(row.drawn, row.shown, name + ' ' + row.name);
+  assert.deepEqual(chart('cost').map((r) => r.shown[0]), [0.34, 0.4, 0.53, 0.59, 0.81]);
+  assert.deepEqual(chart('agreement')[0].shown, [80.2]);
+  assert.deepEqual(chart('local').map((r) => r.shown[0]), [8, 5, 5, 3, 0, 0, 0]);
 });
