@@ -98,3 +98,25 @@ test('the character bench charts are drawn from the numbers on the page', () => 
   assert.deepEqual(chart('agreement')[0].shown, [80.2]);
   assert.deepEqual(chart('local').map((r) => r.shown[0]), [8, 5, 5, 3, 0, 0, 0]);
 });
+
+test('the browser assistant keeps every part its script needs', () => {
+  const page = read('tutar-browser.html'), script = read('assets/tutar-browser/chat.js');
+  for (const id of new Set([...script.matchAll(/\$\('([a-z]+)'\)/g)].map((m) => m[1]))) assert.equal(page.split('id="' + id + '"').length, 2, id);
+  assert.equal([...page.matchAll(/<form/g)].length, 1);
+  assert.ok([...page.matchAll(/<button[^>]*data-question="[^"]+"[^>]*disabled/g)].length >= 2);
+  assert.match(page, /<input[^>]*id="input"[^>]*maxlength="360"[^>]*required[^>]*disabled/);
+  assert.match(page, /id="messages"[^>]*aria-live="polite"/);
+  assert.match(page, /href="report\.css\?/);
+  assert.ok(page.includes('href="index.html?project=tutar-studio#projects"'));
+  for (const m of page.matchAll(/(?:src|href)="((?!https?:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
+});
+
+test('the not-found page works from any address and has the new look', () => {
+  const page = read('404.html');
+  assert.ok(!/JetBrains|Space\+Grotesk|3de8ff/.test(page));
+  for (const m of page.matchAll(/(?:src|href)="((?!https?:|data:)[^"]+)"/g)) {
+    assert.ok(m[1].startsWith('/'), m[1] + ' breaks below a folder');
+    if (m[1] !== '/') assert.ok(existsSync(new URL('..' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
+  }
+  assert.ok(page.includes('Sayfa bulunamadı') && page.includes('Page not found') && page.includes('href="/"'));
+});
