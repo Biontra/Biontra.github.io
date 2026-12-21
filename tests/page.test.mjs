@@ -18,7 +18,7 @@ const turkish = box.window.PortfolioTranslations;
 const TUTAR = 'https://github.com/Biontra/tutar-studio';
 const LINKS = {
   'exam-plan': ['https://exam.kaanyunusemre.com', 'https://github.com/Biontra/exam-plan'],
-  'tutar-studio': ['tutar-browser.html', TUTAR, TUTAR + '/blob/main/docs/media/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
+  'tutar-studio': ['tutar-browser.html', 'fine-tune.html', TUTAR, TUTAR + '/blob/main/docs/media/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
   kilit: ['https://github.com/Biontra/kilit'],
   'character-bench': ['character-bench.html'],
   'model-tests': ['model-tests.html'],
@@ -54,4 +54,15 @@ test('local files exist and ids are unique', () => {
   for (const m of html.matchAll(/(?:src|href)="((?!https?:|mailto:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+// The fine-tune report: both languages, and the scores published in tutar-studio/docs/evaluation.md.
+test('the fine-tune page is translated, complete and shows the published scores', () => {
+  const page = read('fine-tune.html');
+  const keys = [...page.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]*)"/g)].map((m) => decode(m[1]));
+  keys.push(decode(page.match(/<title>([^<]*)/)[1]), decode(page.match(/name="description" content="([^"]*)"/)[1]));
+  assert.deepEqual(keys.filter((key) => !(key in turkish) && !SAME.has(key)), []);
+  for (const m of page.matchAll(/(?:src|href|poster)="((?!https?:|mailto:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
+  const rows = [...page.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => [...m[2].matchAll(/<td>(\d+)<\/td>/g)].map((c) => +c[1]));
+  assert.deepEqual(rows, [[9, 7, 13], [6, 5, 1], [0, 0, 4], [4, 4, 3]]);
 });
