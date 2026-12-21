@@ -6,7 +6,7 @@ My personal portfolio: who I am, what I've built, and how to reach me.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript modules. No framework, build step or paid API. Hosted on GitHub Pages. The home page draws its film with a small WebGL2 renderer written for it; the report pages keep their own dark theme (`style.css`).
+Plain HTML, CSS and JavaScript modules. No framework, build step or paid API. Hosted on GitHub Pages. The home page draws its film with a small WebGL2 renderer written for it; every other page takes its colours and type from the same look.
 
 ## Run locally
 
@@ -39,6 +39,8 @@ Akgöz means "white eye". Ten white strips form an eye, and its pupil is a black
 ## Report pages
 
 `character-bench.html`, `model-tests.html` and `fine-tune.html` share `report.css`. The charts are plain HTML drawn from the numbers written next to them; a test compares them with the table.
+
+`tutar-browser.html` uses `report.css` too, plus `assets/tutar-browser/chat.css`. The small eye in the chat follows the state of the page in CSS only, so `chat.js` does not know about it. `404.html` carries its own few styles and uses addresses that start with `/`, because it is shown for any missing address.
 
 ## Editing content
 
