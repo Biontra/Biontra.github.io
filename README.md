@@ -6,7 +6,7 @@ My personal portfolio: who I am, what I've built, and how to reach me.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No framework, build step or paid API. Hosted on GitHub Pages. The workshop uses a dark theme and respects the operating system’s reduced motion preference.
+Plain HTML, CSS and JavaScript modules. No framework, build step or paid API. Hosted on GitHub Pages. The home page draws its film with a small WebGL2 renderer written for it; the report pages keep their own dark theme (`style.css`).
 
 ## Run locally
 
@@ -18,27 +18,37 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Portfolio features
+## The home page
 
-- TR/EN switches all page copy, project details, controls and workflow diagrams. The selection is saved in the browser. `?lang=tr` or `?lang=en` explicitly selects a language.
-- Share a project with `?project=kilit&lang=tr#projects`. Slugs: `mixen`, `uni`, `trading-bot`, `stream-deck`, `rough-cut`, `exam-plan`, `kilit`, `model-tests`, `character-bench`, `tutar-studio`. Each project has a copy-link button. Back/forward restores the selection.
-- The map focuses the selected station, animates its active connections and has a reset-view control. Small screens use a spaced grid.
-- Model tests is a separate report page (`model-tests.html`) with a text benchmark and image and video outputs; its map card links to it. Character bench (`character-bench.html`) is a second report page for the Week 4 video-model character-consistency benchmark.
-- Mixen and Kilit have labelled, local simulations. They do not call AI services, block real input or send the task text anywhere.
+Akgöz means "white eye". Ten white strips form an eye, and its pupil is a black ball. While you scroll, the strips keep their length and only bend: rings to pass through, bars to test, then one sign for each project. The signs land beside the project names. Opening a project closes its strip into a small eye and the pupil opens onto the project.
+
+| File | Job |
+| --- | --- |
+| `film/ribbon.js` | The maths of a strip: eye, ring, bar and the ten signs |
+| `film/gl.js` | Drawing: strips, ball, shadows, background |
+| `film/film.js` | The timeline: what every strip does at each scroll position |
+| `film/main.js` | Captions, the project view, addresses, language, the still version |
+| `film/demos.js` | The labelled Mixen and Kilit simulations |
+
+- **Projects** is in the header from the first frame, so nobody has to wait for the film.
+- With the system's reduced motion setting on, or without WebGL2, the page shows still drawings made by the same maths.
+- `?lang=tr` or `?lang=en` selects a language; the choice is saved in the browser.
+- `?project=kilit&lang=tr#projects` opens a project. Slugs: `exam-plan`, `tutar-studio`, `kilit`, `character-bench`, `model-tests`, `mixen`, `uni`, `rough-cut`, `trading-bot`, `stream-deck`. Back and forward work.
+- The simulations are local. They do not call AI services, block real input or send text anywhere.
 
 ## Editing content
 
-English content and the dated workbench update live in `index.html`. Turkish translations are in `i18n.js`; `data-i18n` identifies translatable text. After changing English text, update its translation key too. The workbench is an editorial update, not an automatic project-status feed.
+English text lives in `index.html`, Turkish in `i18n.js`; `data-i18n` ties them together. After changing an English text, change its key too.
 
-Add a project as an `article.card` with a stable `data-project` slug and `data-x`/`data-y` map coordinates. `lab.js` derives the stations and count from those cards. Keep enough space for the full station rectangle and its 5px selection outline. Add translated diagrams with `data-src-en` and `data-src-tr`.
-
-Bump the version query in `index.html` when changing scripts or CSS so returning visitors receive the matching files.
+A project is an `article.work` with a `data-project` slug. It also needs a sign with the same slug in `SIGNS` (`film/ribbon.js`). The film is composed for ten strips, so an eleventh project means setting `COUNT` and `LENGTHS` there and the layout of the signs in `film/film.js`.
 
 ## Validation
 
-Earlier browser checks covered both languages and the first seven projects at 320, 390, 700, 768, 901, 1024 and 1280px, the project/language links, browser back/forward, clipboard copying, Mixen empty-input/completion, and Kilit locked/unlocked input handling. No station rectangle overlaps or horizontal overflow were observed in those states. The Model tests page and its map card were checked in Chromium at 320, 375 and 1280px in both languages for horizontal overflow, console errors, failed requests and broken images.
+```bash
+node --test 'tests/*.test.mjs'
+```
 
-Static checks: `node --check i18n.js`, `node --check script.js`, `node --check lab.js`, `git diff --check`, unique HTML IDs, existing local assets and valid SVG markup.
+The tests check that strips never stretch, that every project has a sign and kept its links, that every text has a Turkish version, and that local files exist.
 
 ## License
 
