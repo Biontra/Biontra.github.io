@@ -18,7 +18,7 @@ const turkish = box.window.PortfolioTranslations;
 const TUTAR = 'https://github.com/Biontra/tutar-studio';
 const LINKS = {
   'exam-plan': ['https://exam.kaanyunusemre.com', 'https://github.com/Biontra/exam-plan'],
-  'tutar-studio': ['tutar-browser.html', 'fine-tune.html', TUTAR, TUTAR + '/blob/main/docs/media/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
+  'tutar-studio': ['fine-tune.html', TUTAR, TUTAR + '/blob/main/docs/media/studio-demo.mp4', TUTAR + '/blob/main/docs/evaluation.md', 'https://huggingface.co/Biontra/TUTAR-Qwen3-4B-Instruct-2507-GGUF'],
   kilit: ['https://github.com/Biontra/kilit'],
   'character-bench': ['character-bench.html'],
   'model-tests': ['model-tests.html'],
@@ -99,16 +99,13 @@ test('the character bench charts are drawn from the numbers on the page', () => 
   assert.deepEqual(chart('local').map((r) => r.shown[0]), [8, 5, 5, 3, 0, 0, 0]);
 });
 
-test('the browser assistant keeps every part its script needs', () => {
-  const page = read('tutar-browser.html'), script = read('assets/tutar-browser/chat.js');
-  for (const id of new Set([...script.matchAll(/\$\('([a-z]+)'\)/g)].map((m) => m[1]))) assert.equal(page.split('id="' + id + '"').length, 2, id);
-  assert.equal([...page.matchAll(/<form/g)].length, 1);
-  assert.ok([...page.matchAll(/<button[^>]*data-question="[^"]+"[^>]*disabled/g)].length >= 2);
-  assert.match(page, /<input[^>]*id="input"[^>]*maxlength="360"[^>]*required[^>]*disabled/);
-  assert.match(page, /id="messages"[^>]*aria-live="polite"/);
-  assert.match(page, /href="report\.css\?/);
-  assert.ok(page.includes('href="index.html?project=tutar-studio#projects"'));
-  for (const m of page.matchAll(/(?:src|href)="((?!https?:|data:|[?#])[^"]+)"/g)) assert.ok(existsSync(new URL('../' + m[1].split(/[?#]/)[0], import.meta.url)), m[1]);
+test('the removed browser assistant leaves no dead end', () => {
+  for (const page of ['index.html', 'fine-tune.html', 'character-bench.html', 'model-tests.html', '404.html', 'sitemap.xml', 'i18n.js']) assert.ok(!/tutar-browser|browser assistant/i.test(read(page)), page);
+  assert.ok(!existsSync(new URL('../assets/tutar-browser', import.meta.url)));
+  const old = read('tutar-browser.html');
+  assert.match(old, /http-equiv="refresh" content="0; url=index\.html\?project=tutar-studio#projects"/);
+  assert.match(old, /name="robots" content="noindex"/);
+  assert.ok(!old.includes('<script'));
 });
 
 test('the not-found page works from any address and has the new look', () => {
